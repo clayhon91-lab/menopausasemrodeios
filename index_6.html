@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menopausa em Equilíbrio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#3A1430;--plum:#581E44;--plum-deep:#3A0F2B;--blush:#FDEEF2;--cream2:#F8DCE6;
+    --ember:#DD4F7B;--ember2:#BE3A63;--rose:#EFA7C1;--calm:#8FB89E;--gold:#D79B57;
+    --muted:#8A627A;--muted-light:#E6BBCF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--blush);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g opacity='0.4' fill='%23EFA7C1'><g><circle cx='42' cy='30' r='7'/><circle cx='54' cy='39' r='7'/><circle cx='49' cy='53' r='7'/><circle cx='35' cy='53' r='7'/><circle cx='30' cy='39' r='7'/><circle cx='42' cy='42' r='6' fill='%23D79B57'/></g><g><circle cx='132' cy='126' r='5'/><circle cx='141' cy='132' r='5'/><circle cx='137' cy='142' r='5'/><circle cx='127' cy='142' r='5'/><circle cx='123' cy='132' r='5'/><circle cx='132' cy='134' r='4' fill='%23D79B57'/></g></g></svg>");
+    background-size:180px 180px;}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.08;letter-spacing:-.01em}
+  .wrap{max-width:660px;margin:0 auto;padding:0 22px}
+  .em{color:var(--ember)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;background:var(--ember);color:#fff;font-family:'DM Sans';font-weight:700;font-size:1.05rem;border:none;cursor:pointer;padding:18px 36px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px -10px rgba(221,79,123,.6);transition:transform .2s ease,box-shadow .2s ease}
+  .btn:hover{background:var(--ember2);transform:translateY(-2px);box-shadow:0 18px 38px -10px rgba(221,79,123,.7)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  .section{display:none}
+  .section.active{display:block}
+  
+  .stage{padding:40px 0}
+  .eyebrow{display:inline-block;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember2);background:rgba(221,79,123,.12);padding:7px 16px;border-radius:999px;margin-bottom:20px}
+  .step{animation:enter .5s ease both}
+  @keyframes enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+  .q-num{font-family:'Fraunces';font-weight:700;font-size:.95rem;color:var(--ember);margin-bottom:10px}
+  h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:900;margin-bottom:14px}
+  h2 .it{font-style:italic;color:var(--ember)}
+  .sub{color:var(--muted);font-size:1.06rem;margin-bottom:20px;max-width:46ch}
+  
+  .opts{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+  .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+    background:#fff;border:2px solid #fff;border-radius:16px;padding:18px 20px;font-size:1.05rem;font-weight:500;
+    box-shadow:0 8px 22px -16px rgba(58,20,48,.4);transition:border-color .2s ease,transform .15s ease}
+  .opt:hover{border-color:var(--rose);transform:translateY(-2px)}
+  .opt .tick{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--muted-light);display:grid;place-items:center;color:#fff;font-size:.85rem;transition:all .2s ease}
+  .opt.sel{border-color:var(--ember);background:#fff6f9}
+  .opt.sel .tick{background:var(--ember);border-color:var(--ember)}
+
+  .nav-row{display:flex;gap:16px;align-items:center;margin-top:28px}
+  .back{background:none;border:none;cursor:pointer;color:var(--muted);font-weight:700;font-size:.95rem;padding:10px 4px;display:inline-flex;align-items:center;gap:6px}
+  .back:hover{color:var(--ember)}
+
+  .field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;text-align:left}
+  .field label{font-weight:700;font-size:.95rem}
+  .field input{font-family:'DM Sans';font-size:1.05rem;padding:15px 16px;border-radius:14px;border:2px solid #fff;background:#fff;color:var(--ink);box-shadow:0 8px 22px -16px rgba(58,20,48,.4);transition:border-color .2s ease}
+  .field input:focus{outline:none;border-color:var(--ember)}
+  
+  .consent{display:flex;gap:11px;align-items:flex-start;margin:4px 0 22px;font-size:.92rem;color:var(--muted);cursor:pointer}
+  .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--ember);cursor:pointer}
+
+  .result-card{background:#fff;border-radius:24px;padding:40px 34px;box-shadow:0 30px 70px -34px rgba(58,20,48,.5);border:1px solid rgba(239,167,193,.5);margin-top:20px}
+  .result-card .badge{display:inline-flex;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember2);background:rgba(221,79,123,.12);padding:7px 16px;border-radius:999px;margin-bottom:18px}
+  .result-card h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:14px}
+  .result-card p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .chip{font-size:.86rem;font-weight:600;color:var(--muted);background:var(--cream2);border-radius:999px;padding:7px 14px}
+
+  .progress{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+  .bar{flex:1;height:8px;border-radius:999px;background:var(--cream2);overflow:visible;position:relative}
+  .bar .fill{position:absolute;inset:0;width:0;border-radius:999px;background:linear-gradient(90deg,var(--rose),var(--ember));transition:width .45s ease}
+  .pcount{font-size:.82rem;font-weight:700;color:var(--muted);min-width:38px;text-align:right}
+
+  .loading{text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px;padding:40px 0}
+  .blooms{display:flex;gap:18px}
+  .blooms svg{width:44px;color:var(--ember);animation:bob 1.2s ease-in-out infinite}
+  .blooms svg:nth-child(2){color:var(--rose);animation-delay:.2s}
+  .blooms svg:nth-child(3){color:var(--gold);animation-delay:.4s}
+  @keyframes bob{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(-12px);opacity:1}}
+
+  .disclaimer{margin-top:26px;font-size:.78rem;line-height:1.6;color:var(--muted);max-width:60ch;text-align:center}
+
+  footer{text-align:center;padding:40px 0 50px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bloom" viewBox="0 0 100 100">
+      <g fill="currentColor">
+        <path d="M50 50 C42 34 42 18 50 8 C58 18 58 34 50 50 Z"/>
+        <path d="M50 50 C42 34 42 18 50 8 C58 18 58 34 50 50 Z" transform="rotate(72 50 50)"/>
+        <path d="M50 50 C42 34 42 18 50 8 C58 18 58 34 50 50 Z" transform="rotate(144 50 50)"/>
+        <path d="M50 50 C42 34 42 18 50 8 C58 18 58 34 50 50 Z" transform="rotate(216 50 50)"/>
+        <path d="M50 50 C42 34 42 18 50 8 C58 18 58 34 50 50 Z" transform="rotate(288 50 50)"/>
+      </g>
+      <circle cx="50" cy="50" r="7" fill="var(--gold)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- QUIZ SECTION -->
+<section class="section active" id="quiz-section">
+  <div class="wrap" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center">
+    <div class="progress" id="progress" style="display:none">
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <div class="pcount" id="pcount">0%</div>
+    </div>
+    <div id="quiz-content"></div>
+  </div>
+</section>
+
+<!-- SALES SECTION -->
+<section class="section" id="sales-section">
+  <div class="wrap" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px 22px">
+    <button class="back" onclick="goToQuiz()">← Voltar</button>
+    <h1 style="margin-top:20px;font-size:2.5rem">Menopausa em <span class="em">Equilíbrio</span></h1>
+    <p class="sub">O guia completo para equilibrar seu corpo, recuperar o sono e voltar a se sentir você mesma — sem promessas mágicas, só estratégias que funcionam.</p>
+    <div style="margin-top:30px">
+      <div style="background:#fff;border-radius:20px;padding:30px;border:1px solid rgba(239,167,193,.5)">
+        <span class="eyebrow">Oferta especial</span>
+        <h2 style="margin-bottom:10px">Seu acesso ao <span class="it">guia completo</span></h2>
+        <div class="chips">
+          <span class="chip">6 módulos completos</span>
+          <span class="chip">Estratégias naturais</span>
+          <span class="chip">Acesso imediato</span>
+        </div>
+        <div style="margin:20px 0">
+          <div style="color:var(--muted);text-decoration:line-through;font-size:1.1rem">De R$ 97,00</div>
+          <div style="font-family:'Fraunces';font-weight:900;font-size:2.8rem;color:var(--ember);margin:8px 0">R$ 47<small style="font-size:1rem">,00</small></div>
+          <div style="color:var(--muted);font-size:.95rem">Pagamento único · Acesso imediato</div>
+        </div>
+        <button class="btn" onclick="alert('Cole o link do seu checkout aqui (Hotmart, Kiwify, etc.)')">Comprar agora →</button>
+        <div style="margin-top:20px;display:flex;align-items:center;gap:12px;font-size:.9rem">
+          <span>🛡️</span>
+          <div><strong>Garantia de 7 dias</strong><div style="color:var(--muted)">Se não for para você, devolvemos 100% do valor.</div></div>
+        </div>
+      </div>
+    </div>
+    <button class="btn" onclick="goToCardapio()" style="margin-top:30px;width:100%;background:var(--rose);color:var(--ink)">Ver também: Cardápio Antifogachos →</button>
+  </div>
+</section>
+
+<!-- CARDÁPIO SECTION -->
+<section class="section" id="cardapio-section">
+  <div class="wrap" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px 22px">
+    <button class="back" onclick="goToSales()">← Voltar</button>
+    <h1 style="margin-top:20px;font-size:2.5rem">Cardápio <span class="em">Antifogachos</span></h1>
+    <p class="sub">7 dias de plano alimentar com lista de compras e 12 receitas saborosas para ajudar a amenizar os sintomas.</p>
+    <div style="margin-top:30px">
+      <div style="background:#fff;border-radius:20px;padding:30px;border:2px dashed var(--ember)">
+        <div style="color:var(--gold);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:15px">Adicione com 1 clique</div>
+        <h2 style="margin-bottom:10px;font-size:1.5rem">Sim! Quero o Cardápio Antifogachos</h2>
+        <p style="color:var(--muted);margin-bottom:20px">Adicione ao seu pedido agora, com desconto exclusivo.</p>
+        <div style="margin:20px 0">
+          <div style="color:var(--muted);text-decoration:line-through;font-size:1.1rem">De R$ 39,00</div>
+          <div style="font-family:'Fraunces';font-weight:900;font-size:2.2rem;color:var(--ember);margin:8px 0">R$ 19<small style="font-size:.95rem">,90</small></div>
+        </div>
+        <button class="btn" onclick="alert('Cole o link do seu cardápio aqui (Hotmart, Kiwify, etc.)')">Adicionar ao pedido →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  var quiz = [
+    {id:"fase", q:"Em qual fase você está?", sub:"Sem pressão se não souber ao certo.", type:"single",
+      options:[
+        {v:"peri", label:"Perimenopausa"},
+        {v:"meno", label:"Menopausa"},
+        {v:"pos", label:"Pós-menopausa"},
+        {v:"naosei", label:"Não tenho certeza"}
+      ]},
+    {id:"sintomas", q:"O que mais te incomoda?", type:"multi",
+      options:[
+        {v:"fogacho", label:"🥵 Fogachos"},
+        {v:"sono", label:"😴 Insônia"},
+        {v:"humor", label:"🎢 Humor instável"},
+        {v:"mente", label:"🌫️ Névoa mental"},
+        {v:"peso", label:"⚖️ Peso"},
+        {v:"energia", label:"🔋 Cansaço"}
+      ]},
+    {id:"impacto", q:"O quanto isso afeta seu dia?", type:"single",
+      options:[
+        {v:"baixo", label:"Um pouco"},
+        {v:"medio", label:"Bastante"},
+        {v:"alto", label:"Muito"}
+      ]},
+    {id:"tentou", q:"O que você já tentou?", type:"single",
+      options:[
+        {v:"nada", label:"Nada específico"},
+        {v:"sozinha", label:"Mudanças por conta própria"},
+        {v:"medico", label:"Orientação médica"},
+        {v:"sup", label:"Suplementos"}
+      ]},
+    {id:"objetivo", q:"Se desse pra resolver UMA coisa primeiro?", type:"single",
+      options:[
+        {v:"sono", label:"Dormir a noite inteira"},
+        {v:"fogacho", label:"Parar com fogachos"},
+        {v:"energia", label:"Mais energia"},
+        {v:"humor", label:"Equilibrar humor"},
+        {v:"eu", label:"Voltar a me sentir eu mesma"}
+      ]},
+    {id:"abertura", q:"Toparia um método natural?", type:"single",
+      options:[
+        {v:"sim", label:"Sim, é exatamente o que procuro"},
+        {v:"talvez", label:"Tenho curiosidade"},
+        {v:"cetica", label:"Sou cética, mas aberta"}
+      ]}
+  ];
+
+  var resultMap = {
+    sono:{t:"O seu foco agora é o <em>sono</em>"},
+    fogacho:{t:"Vamos <em>domar os fogachos</em>"},
+    energia:{t:"De volta à sua <em>energia</em>"},
+    humor:{t:"Equilíbrio <em>emocional</em>"},
+    eu:{t:"Reencontrar a <em>sua melhor versão</em>"}
+  };
+
+  var view = "intro";
+  var answers = {};
+  var progress = document.getElementById("progress");
+  var fill = document.getElementById("fill");
+  var pcount = document.getElementById("pcount");
+
+  function setProgress(stepIndex){
+    if(stepIndex===null){progress.style.display="none";return;}
+    progress.style.display="flex";
+    var pct = Math.round(((stepIndex) / quiz.length) * 100);
+    fill.style.width = pct + "%";
+    pcount.textContent = pct + "%";
+  }
+
+  function render(){
+    if(view==="intro"){ setProgress(null); renderIntro(); }
+    else if(view==="loading"){ setProgress(100); renderLoading(); }
+    else if(view==="result"){ setProgress(null); renderResult(); }
+    else { setProgress(view); renderQuestion(view); }
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function renderIntro(){
+    document.getElementById("quiz-content").innerHTML =
+      '<div class="step"><svg style="width:70px;color:var(--ember);margin-bottom:8px" aria-hidden="true"><use href="#bloom"/></svg>'+
+        '<span class="eyebrow">Quiz · 1 minuto</span>'+
+        '<h2>Descubra o seu <span class="em">plano de equilíbrio</span></h2>'+
+        '<p class="sub">Responda 6 perguntas e receba uma recomendação personalizada.</p>'+
+        '<button class="btn" id="start" style="margin-top:20px">Começar o quiz →</button>'+
+      '</div>';
+    document.getElementById("start").onclick = function(){ view=0; render(); };
+  }
+
+  function renderQuestion(i){
+    var item = quiz[i];
+    var current = answers[item.id];
+    var isMulti = item.type==="multi";
+    var selected = isMulti ? (current||[]) : current;
+
+    var opts = item.options.map(function(o){
+      var on = isMulti ? (selected.indexOf(o.v)>-1) : (selected===o.v);
+      return '<button class="opt'+(on?' sel':'')+'" data-v="'+o.v+'"><span class="tick">'+(on?'✓':'')+' </span><span>'+o.label+'</span></button>';
+    }).join("");
+
+    document.getElementById("quiz-content").innerHTML =
+      '<div class="step">'+
+        '<div class="q-num">Pergunta '+(i+1)+' de '+quiz.length+'</div>'+
+        '<h2>'+item.q+'</h2>'+
+        (item.sub?'<p class="sub">'+item.sub+'</p>':'')+
+        '<div class="opts">'+opts+'</div>'+
+        '<div class="nav-row"><button class="back" id="back">← Voltar</button>'+(isMulti?'<button class="btn" id="next" '+(selected.length?'':'disabled')+'>Continuar →</button>':'')+' </div>'+
+      '</div>';
+
+    document.querySelectorAll(".opt").forEach(function(btn){
+      btn.onclick = function(){
+        var v = btn.getAttribute("data-v");
+        if(isMulti){
+          var arr = answers[item.id] || [];
+          var idx = arr.indexOf(v);
+          if(idx>-1) arr.splice(idx,1); else arr.push(v);
+          answers[item.id]=arr;
+          renderQuestion(i);
+        }else{
+          answers[item.id]=v;
+          setTimeout(function(){view=i+1; render();}, 320);
+        }
+      };
+    });
+
+    document.getElementById("back").onclick = function(){view=i>0?i-1:"intro"; render();};
+    var nextBtn = document.getElementById("next");
+    if(nextBtn) nextBtn.onclick = function(){view=i+1; render();};
+  }
+
+  function renderLoading(){
+    document.getElementById("quiz-content").innerHTML =
+      '<div class="loading"><div class="blooms"><svg aria-hidden="true"><use href="#bloom"/></svg><svg aria-hidden="true"><use href="#bloom"/></svg><svg aria-hidden="true"><use href="#bloom"/></svg></div>'+
+        '<h2>Montando o seu plano…</h2><p>Analisando suas respostas.</p></div>';
+    setTimeout(function(){ view="result"; render(); }, 2200);
+  }
+
+  function renderResult(){
+    var goal = answers.objetivo || "eu";
+    var r = resultMap[goal] || resultMap.eu;
+
+    document.getElementById("quiz-content").innerHTML =
+      '<div class="result-card">'+
+        '<span class="badge">🌸 Seu resultado</span>'+
+        '<h2>'+r.t+'</h2>'+
+        '<p>Você acaba de dar um passo lindo de cuidado com você mesma.</p>'+
+        '<button class="btn" onclick="goToSales()" style="margin-top:20px;width:100%">Ver o guia recomendado para mim →</button>'+
+        '<div class="disclaimer">Este material é educativo e não substitui a orientação médica.</div>'+
+      '</div>';
+  }
+
+  function goToQuiz(){document.getElementById("quiz-section").classList.add("active");document.getElementById("sales-section").classList.remove("active");document.getElementById("cardapio-section").classList.remove("active");view="intro";render();}
+  function goToSales(){document.getElementById("quiz-section").classList.remove("active");document.getElementById("sales-section").classList.add("active");document.getElementById("cardapio-section").classList.remove("active");window.scrollTo({top:0});}
+  function goToCardapio(){document.getElementById("quiz-section").classList.remove("active");document.getElementById("sales-section").classList.remove("active");document.getElementById("cardapio-section").classList.add("active");window.scrollTo({top:0});}
+
+  render();
+</script>
+
+<footer>© <span id="year"></span> Menopausa em Equilíbrio</footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+
+</body>
+</html>
